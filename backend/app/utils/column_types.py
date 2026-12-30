@@ -6,11 +6,14 @@ import re
 from collections import Counter
 from dataclasses import dataclass, field
 from datetime import UTC, datetime
+from functools import lru_cache
 
 import pandas as pd
 from pandas.api import types as pdt
 
 from app.utils.values import as_float
+
+REMEMBERED = 200_000  # distinct values. Several steps of one analysis ask about the same ones
 
 NUMBER = re.compile(r"[+-]?(\d+\.?\d*|\.\d+)([eE][+-]?\d+)?")
 LEADING_ZERO = re.compile(r"[+-]?0\d")
@@ -52,6 +55,7 @@ def parse_boolean(text: str) -> bool | None:
     return True if word in TRUE_WORDS else False if word in FALSE_WORDS else None
 
 
+@lru_cache(maxsize=REMEMBERED)
 def parse_date(text: str) -> tuple[str, str | None] | None:
     """Return (format label, ISO value). The ISO value is None when day and month are ambiguous."""
     text = text.strip()
@@ -81,6 +85,7 @@ def parse_date(text: str) -> tuple[str, str | None] | None:
     return None
 
 
+@lru_cache(maxsize=REMEMBERED)
 def value_kind(text: str) -> str:
     stripped = text.strip()
     if NUMBER.fullmatch(stripped):
@@ -92,6 +97,12 @@ def value_kind(text: str) -> str:
     if parse_date(stripped):
         return "datetime"
     return "text"
+
+
+def forget_values() -> None:
+    """Release what an analysis remembered, so that no visitor's values stay in memory."""
+    parse_date.cache_clear()
+    value_kind.cache_clear()
 
 
 @dataclass

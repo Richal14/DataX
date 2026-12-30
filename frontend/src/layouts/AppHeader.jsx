@@ -71,7 +71,7 @@ export default function AppHeader({ title, titleRef, onMenu, onCollapse, collaps
       <Activity />
       <Popover label="Your session" button={(props) => <button type="button" className="avatar" aria-label="Your session" title="Your session" {...props}><ShieldCheck size={18} /></button>}>
         {(close) => <>
-          <header><strong>Private to this browser</strong><span className="hint">No account needed. Your files are kept until {date(user.expires_at)}.</span></header>
+          <header><strong>Private to this browser</strong><span className="hint">No account needed. {user.temporary_storage ? "Your files are removed when this free site sleeps or restarts." : `Your files are kept until ${date(user.expires_at)}.`}</span></header>
           <div className="menu" onClick={close}>
             <Link to="/settings"><Settings size={17} />Settings and your data</Link>
             <Link to="/docs"><BookOpen size={17} />Documentation</Link>

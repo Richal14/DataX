@@ -71,7 +71,7 @@ export default function Landing() {
               </DropZone>
               {picker}
               <ErrorNotice error={error} />
-              <p className="hint center">Free, with no sign-up. Your files are visible only in this browser{limits && ` and are removed after ${limits.guest_days} days`}.</p>
+              <p className="hint center">Free, with no sign-up. Your files are visible only in this browser{limits && (limits.temporary_storage ? " and are removed when the site sleeps or restarts" : ` and are removed after ${limits.guest_days} days`)}.</p>
             </div>
           </div>
         </section>

@@ -4,11 +4,11 @@
 
 ```
 Browser (React)  →  FastAPI  →  analysis services (pandas, SciPy, scikit-learn)
-                       ├── SQL database: users, datasets, versions, results, audit log
+                       ├── SQLite database: users, datasets, versions, results, audit log
                        └── storage folder: original files, Parquet versions, trained models
 ```
 
-An upload is validated and parsed during the request. Analysis then runs in the background while the page polls for its status. Results are stored per dataset version, so pages load without recalculating. An analysis interrupted by a restart is recovered at startup.
+An upload is validated and parsed during the request. Analysis then runs in the background while the page polls for its status. Results are stored per dataset version, so pages load without recalculating. On the hosted site the API also serves the built interface (`app/web.py`), so only one program runs. An analysis interrupted by a restart is recovered at startup.
 
 ## Methods
 
@@ -105,4 +105,6 @@ Password-protected workbooks, `.xlsm` and `.xlsb` are refused with advice on wha
 - Whole datasets are loaded into memory.
 - PDF reports support Western European characters; others print as `?`. The CSV report keeps them.
 - DataX does not run, schedule or connect to pipelines. The graph is a map you draw, and status comes from the run history you upload.
-- Storage per visitor is unlimited by default. `DATAX_MAX_STORAGE_MB` sets a limit on originals, versions and models, measured on disk, and a public server should have one. There are no accounts, so clearing the browser starts a new visitor with new space, and the server as a whole has no limit. Results in the database do not count. Watch the disk of a public server.
+- On a host with a temporary disk, such as Render's free plan, every restart erases uploads, results and sessions. `DATAX_TEMPORARY_STORAGE` makes the interface say so.
+- Behind a proxy, the limit on new sessions relies on the address the proxy reports, which a determined visitor can fake.
+- Storage per visitor is unlimited by default. `DATAX_MAX_STORAGE_MB` sets a limit on originals, versions and models, measured on disk. There are no accounts, so clearing the browser starts a new visitor with new space, and the server as a whole has no limit. Results in the database do not count. Watch the disk of a public server.

@@ -1,5 +1,6 @@
 """Runs analyses, stores their results and answers which result is current."""
 import logging
+import threading
 import time
 from datetime import datetime
 
@@ -7,6 +8,7 @@ import pandas as pd
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
+from app.core.config import get_settings
 from app.database.session import SessionLocal
 from app.models.entities import AnalysisRun, Dataset, DatasetVersion, User
 from app.services import dataset_service
@@ -15,8 +17,10 @@ from app.services.iqr_service import DEFAULT_K, detect_outliers
 from app.services.isolation_forest_service import DEFAULTS, compare_methods, detect_anomalies
 from app.services.profiling_service import profile_dataset
 from app.services.quality_service import DEFAULT_WEIGHTS, assess_quality
+from app.utils.column_types import forget_values
 
 log = logging.getLogger("datax")
+_slots = threading.BoundedSemaphore(get_settings().analyses_at_once)
 
 
 def preferences(user: User) -> dict:
@@ -115,7 +119,7 @@ def latest_or_run(db: Session, user: User, dataset: Dataset, kind: str) -> Analy
 
 def analyse_in_background(dataset_id: int, user_id: int) -> None:
     """Full standard analysis after an upload, repair or rollback. Uses its own session."""
-    with SessionLocal() as db:
+    with _slots, SessionLocal() as db:
         dataset, user = db.get(Dataset, dataset_id), db.get(User, user_id)
         if dataset is None or user is None:
             return
@@ -133,6 +137,8 @@ def analyse_in_background(dataset_id: int, user_id: int) -> None:
                 dataset.status = "failed"
                 dataset.error = f"The analysis stopped with an error ({type(exc).__name__}). The data itself is stored."
                 db.commit()
+        finally:
+            forget_values()
 
 
 def recover_interrupted() -> None:

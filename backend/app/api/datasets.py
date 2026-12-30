@@ -44,7 +44,7 @@ def limits() -> dict:
     """Public: the start page shows these before anyone has a session."""
     s = get_settings()
     return {"max_upload_mb": s.max_upload_mb, "max_storage_mb": s.max_storage_mb, "max_rows": s.max_rows, "max_columns": s.max_columns,
-            "guest_days": s.guest_days,
+            "guest_days": s.guest_days, "temporary_storage": s.temporary_storage,
             "formats": list(FORMATS)}
 
 

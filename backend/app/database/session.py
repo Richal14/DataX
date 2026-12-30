@@ -1,4 +1,4 @@
-"""Engine and session factory. The same code runs on SQLite and PostgreSQL."""
+"""Engine and session factory. The database is SQLite."""
 from collections.abc import Iterator
 
 from sqlalchemy import create_engine, event

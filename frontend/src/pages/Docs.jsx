@@ -60,7 +60,7 @@ export default function Docs() {
           <p>You can download any version as CSV, JSON or Parquet.</p>
 
           <h2 id="privacy">Privacy</h2>
-          <p>Files are stored on the server that runs DataX and can be opened only from the browser that uploaded them{limits && `. They are removed after ${limits.guest_days} days`}. To remove them sooner, use <strong>Delete my data</strong> in Settings. Clearing this site's browser data loses access to them.</p>
+          <p>Files are stored on the server that runs DataX and can be opened only from the browser that uploaded them{limits && (limits.temporary_storage ? ". This is a free site: files are removed whenever it sleeps or restarts, so download what you want to keep" : `. They are removed after ${limits.guest_days} days`)}. To remove them sooner, use <strong>Delete my data</strong> in Settings. Clearing this site's browser data loses access to them.</p>
 
           <h2 id="own">Run your own copy</h2>
           <p>DataX is open source under the MIT licence. With Python and Node.js installed, start the API and the web app in two terminals:</p>

@@ -19,6 +19,27 @@ DataX is a free, open-source web application, usable by anyone without an accoun
 | Pipeline graph | An editable map of stages, linked to datasets and to real run records |
 | Reports | PDF and CSV |
 
+## Tools
+
+| Area | Used in this project |
+|---|---|
+| Frontend | React, JavaScript, HTML, CSS, Vite, React Router, Recharts, React Flow, Lucide icons, Motion |
+| Backend | Python, FastAPI, REST APIs, JWT, Pydantic, SQLAlchemy, SQLite |
+| Data | pandas, NumPy, SciPy, PyArrow, openpyxl |
+| Machine learning | scikit-learn: Isolation Forest and Random Forest |
+| Reports | ReportLab |
+| Testing | pytest |
+| Version control and hosting | Git, GitHub, Render |
+
+## Skills I learned
+
+- **Data quality:** profiling a dataset and scoring its completeness, uniqueness, validity and consistency
+- **Statistics:** IQR outliers, population stability index, Kolmogorov-Smirnov and chi-square tests
+- **Machine learning:** finding anomalies with Isolation Forest, predicting failures with Random Forest, and judging a model by precision, recall, F1 and ROC-AUC on data it has not seen
+- **Backend development:** building a REST API with FastAPI, validating input, handling file uploads and storing results in SQL
+- **Frontend development:** building a responsive React app with charts, tables, and light and dark themes
+- **Software practice:** automated tests, Git and GitHub, documentation and cloud deployment
+
 ## Quick start
 
 You need Python 3.14 and Node.js 26, the versions this project was tested with.
@@ -53,20 +74,17 @@ Open <http://localhost:5173> and upload a dataset. There is no sign-up: files be
 
 No configuration is needed for development: DataX uses SQLite and generates a signing key in `backend/storage/`.
 
-Interactive API documentation is at <http://localhost:8000/docs>.
+Interactive API documentation is at <http://localhost:8000/api/docs>.
 
-## Run with Docker
+## Put it online
 
-```bash
-cp .env.example .env      # then fill in the two secrets; the file says how
-docker compose up --build
-```
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/Richal14/DataX)
 
-Open <http://localhost:8080>. This starts PostgreSQL, the API and an nginx server for the web app.
+[`render.yaml`](render.yaml) runs DataX on Render's free plan as a single web service. What to expect there:
 
-> The Docker and PostgreSQL setup has not yet been run end to end; development used SQLite. The table definitions were checked against SQLAlchemy's PostgreSQL dialect, and the pinned packages install on Windows with Python 3.14.
-
-For anything beyond your own machine, put it behind HTTPS.
+- The site sleeps after 15 minutes without visitors, and the next visit takes about a minute to load.
+- The disk is erased whenever the site sleeps or restarts, so uploads are temporary. DataX tells visitors this.
+- Files are limited to 5 MB and 100,000 rows, because the plan has 512 MB of memory.
 
 ## Tests
 
@@ -83,19 +101,21 @@ Everything in `backend/sample_data/` is **synthetic** and marked as such in the 
 
 ## Configuration
 
-Variables go in `backend/.env` for development, or in `.env` for the ones Docker Compose passes on.
+All settings are optional. Put them in `backend/.env`; [`backend/.env.example`](backend/.env.example) is a starting point.
 
 | Variable | Default | Meaning |
 |---|---|---|
 | `DATAX_ENVIRONMENT` | `development` | `production` makes the secret key mandatory |
 | `DATAX_SECRET_KEY` | generated in development | Signs session tokens, at least 32 bytes |
-| `DATAX_DATABASE_URL` | SQLite in the storage folder | For example `postgresql+psycopg://user:pass@host/db` |
 | `DATAX_STORAGE_DIR` | `backend/storage` | Uploaded files, versions and models |
 | `DATAX_CORS_ORIGINS` | `http://localhost:5173`, `http://127.0.0.1:5173` | Comma-separated origins |
 | `DATAX_GUEST_DAYS` | `7` | How long a visitor's session and files are kept |
 | `DATAX_GUEST_MAX_PER_WINDOW` | `60` | New visitors allowed from one address every 5 minutes |
 | `DATAX_MAX_UPLOAD_MB` | `50` | Largest upload |
-| `DATAX_MAX_STORAGE_MB` | `0` (no limit) | Space per visitor for uploads, repaired versions and models. Set one, such as `500`, on a public server |
+| `DATAX_MAX_STORAGE_MB` | `0` (no limit) | Space per visitor for uploads, repaired versions and models. Set one, such as `500`, on a server that keeps files |
+| `DATAX_TEMPORARY_STORAGE` | `false` | Tells visitors that the host may erase files at any time |
+| `DATAX_ANALYSES_AT_ONCE` | `4` | Lower it on a host with little memory |
+| `DATAX_WEB_DIR` | none | Folder of the built interface, to serve it from the API |
 | `DATAX_MAX_ROWS`, `DATAX_MAX_COLUMNS` | `1000000`, `500` | Largest table |
 | `DATAX_MAX_UNCOMPRESSED_MB` | `1024` | Largest Parquet or Excel file once decompressed |
 

@@ -23,6 +23,10 @@ class Settings(BaseSettings):
     max_columns: int = 500
     max_uncompressed_mb: int = 1024
     guest_days: int = 7
+    # The host may erase its disk at any time, as free plans do. Visitors are told so.
+    temporary_storage: bool = False
+    analyses_at_once: int = 4  # each needs memory for its whole dataset
+    web_dir: Path | None = None  # the built interface, when the API serves it too
     # New visitors per address every 5 minutes. High enough for a classroom or office behind one address.
     guest_max_per_window: int = 60
 

@@ -8,6 +8,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from starlette.types import ASGIApp, Receive, Scope, Send
 
+from app import web
 from app.api import (anomalies, dashboard, datasets, diagnostics, drift, pipeline, profiling, quality, repairs,
                      reports, session)
 from app.core.config import get_settings
@@ -51,6 +52,7 @@ async def lifespan(_: FastAPI):
 
 
 app = FastAPI(title="DataX API", version="1.0.0", lifespan=lifespan,
+              docs_url="/api/docs", redoc_url=None, openapi_url="/api/openapi.json",
               description="Data quality monitoring, anomaly detection and pipeline failure-risk estimation.")
 app.add_middleware(BodyLimit)
 app.add_middleware(CORSMiddleware, allow_origins=settings.origins, allow_methods=["*"],
@@ -81,3 +83,6 @@ def health() -> dict:
 for module in (session, dashboard, datasets, profiling, quality, anomalies, drift, diagnostics, repairs, pipeline,
                reports):
     app.include_router(module.router, prefix="/api")
+
+if settings.web_dir:  # last, because it answers every address the API does not
+    web.serve(app, settings.web_dir)

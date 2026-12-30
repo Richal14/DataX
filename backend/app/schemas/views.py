@@ -1,6 +1,7 @@
 """Response shapes for stored entities."""
 from datetime import UTC, datetime
 
+from app.core.config import get_settings
 from app.models.entities import (AnalysisRun, AuditLog, Dataset, DatasetVersion, PipelineGraph, Repair,
                                  RiskModel, User)
 from app.services.analysis_service import preferences
@@ -12,7 +13,8 @@ def as_utc(moment: datetime | None) -> datetime | None:
 
 
 def user_view(user: User) -> dict:
-    return {"id": user.id, "preferences": preferences(user), "expires_at": expires_at(user)}
+    return {"id": user.id, "preferences": preferences(user), "expires_at": expires_at(user),
+            "temporary_storage": get_settings().temporary_storage}
 
 
 def version_view(version: DatasetVersion, current_id: int | None) -> dict:

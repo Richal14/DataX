@@ -1,7 +1,0 @@
-.venv
-.env
-storage
-tests
-scripts
-**/__pycache__
-.pytest_cache

@@ -13,7 +13,7 @@ def test_health_and_auth_required(server):
     assert server.get("/api/health").json() == {"status": "ok"}
     open_routes = {("get", "/api/health"), ("post", "/api/session"), ("get", "/api/datasets/limits")}
     checked = 0
-    for path, operations in server.get("/openapi.json").json()["paths"].items():
+    for path, operations in server.get("/api/openapi.json").json()["paths"].items():
         for method in operations:
             if (method, path) not in open_routes:
                 url = path

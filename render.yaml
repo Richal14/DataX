@@ -1,0 +1,38 @@
+# Hosts DataX on Render's free plan: https://render.com/docs/blueprint-spec
+# One program serves both the API and the interface. The plan has 512 MB of memory and no lasting disk.
+services:
+  - type: web
+    name: datax
+    runtime: python
+    plan: free
+    buildCommand: npm ci --include=dev --prefix frontend && npm run build --prefix frontend && pip install -r backend/requirements.txt
+    startCommand: cd backend && uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: 26.15.1
+      - key: DATAX_ENVIRONMENT
+        value: production
+      - key: DATAX_SECRET_KEY
+        generateValue: true
+      - key: FORWARDED_ALLOW_IPS  # Render's proxy passes on the visitor's address
+        value: "*"
+      - key: DATAX_WEB_DIR
+        value: ../frontend/dist
+      - key: DATAX_CORS_ORIGINS
+        value: ""
+      - key: DATAX_TEMPORARY_STORAGE
+        value: "true"
+      # Measured: a 4 MB file with 70,000 rows needs about 450 MB in all.
+      - key: DATAX_MAX_UPLOAD_MB
+        value: "5"
+      - key: DATAX_MAX_ROWS
+        value: "100000"
+      - key: DATAX_MAX_UNCOMPRESSED_MB
+        value: "40"
+      - key: DATAX_ANALYSES_AT_ONCE
+        value: "1"
+      - key: OMP_NUM_THREADS
+        value: "1"
+      - key: MALLOC_ARENA_MAX
+        value: "2"

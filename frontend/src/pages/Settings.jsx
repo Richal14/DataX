@@ -46,7 +46,7 @@ export default function Settings() {
           <label className="check"><input type="checkbox" checked={auto} onChange={(e) => setPrefs({ ...prefs, contamination: e.target.checked ? "auto" : 0.05 })} />Use the algorithm's default cutoff</label>
           <div className="form-row"><Field label="Trees">{number("n_estimators", { min: 10, max: 1000 })}</Field><Field label="Random seed">{number("random_state", { min: 0 })}</Field></div>
         </Form>
-        <Card title="Your data" hint={`Kept until ${date(user.expires_at)}`}>
+        <Card title="Your data" hint={user.temporary_storage ? "Removed when this free site sleeps or restarts, often within the hour" : `Kept until ${date(user.expires_at)}`}>
           <StorageUse />
           <p>Only this browser can open your files. Clearing its site data loses them, so download anything you want to keep. On a shared computer, delete your data when you finish.</p>
           <div className="row" style={{ marginTop: 14 }}><Button variant="danger" onClick={() => setConfirming(true)}>Delete my data</Button></div>
