@@ -2,6 +2,7 @@ import { ArrowRight, FlaskConical } from "lucide-react";
 import * as m from "motion/react-m";
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import Backdrop from "../../components/Backdrop.jsx";
 import DropZone, { UploadProgress, useLimits } from "../../components/DropZone.jsx";
 import { Button, ErrorNotice, Loading, Notice } from "../../components/ui.jsx";
 import { useAction } from "../../hooks/useResource.js";
@@ -10,7 +11,6 @@ import { useToast } from "../../hooks/useToast.jsx";
 import { useUpload } from "../../hooks/useUpload.jsx";
 import { api } from "../../services/api.js";
 import Features from "./Features.jsx";
-import HeroField from "./HeroField.jsx";
 import { SiteFooter, SiteNav } from "./Site.jsx";
 
 const Preview = lazy(() => import("./Preview.jsx"));
@@ -51,10 +51,10 @@ export default function Landing() {
   };
   return (
     <div className="site">
+      <Backdrop />
       <SiteNav action={<Button variant="primary" onClick={analyse}>Analyze your data</Button>} />
       <main>
         <section className="hero">
-          <div className="hero-back" aria-hidden="true"><HeroField /></div>
           <div className="hero-inner">
             <div className="hero-copy">
               <p className="eyebrow">Intelligent data quality platform</p>

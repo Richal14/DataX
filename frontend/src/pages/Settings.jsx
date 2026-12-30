@@ -24,7 +24,7 @@ function Form({ title, hint, submit, label, disabled, children }) {
 export default function Settings() {
   const { user, setUser, end } = useSession();
   const navigate = useNavigate();
-  const { theme, setTheme } = useTheme();
+  const { theme, setTheme, motion, setMotion } = useTheme();
   const [prefs, setPrefs] = useState(user.preferences);
   const [confirming, setConfirming] = useState(false);
   const removal = useAction();
@@ -51,7 +51,8 @@ export default function Settings() {
           <p>Only this browser can open your files. Clearing its site data loses them, so download anything you want to keep. On a shared computer, delete your data when you finish.</p>
           <div className="row" style={{ marginTop: 14 }}><Button variant="danger" onClick={() => setConfirming(true)}>Delete my data</Button></div>
         </Card>
-        <Card title="Appearance"><Field label="Theme"><Select value={theme} onChange={(e) => setTheme(e.target.value)} options={[{ value: "dark", label: "Dark" }, { value: "light", label: "Light" }]} /></Field></Card>
+        <Card title="Appearance"><Field label="Theme"><Select value={theme} onChange={(e) => setTheme(e.target.value)} options={[{ value: "dark", label: "Dark" }, { value: "light", label: "Light" }]} /></Field>
+          <label className="check" style={{ marginTop: 14 }}><input type="checkbox" checked={motion} onChange={(e) => setMotion(e.target.checked)} />Moving background and animations</label></Card>
       </div>
       {confirming && (
         <Modal title="Delete all your data?" onClose={() => setConfirming(false)} footer={<>

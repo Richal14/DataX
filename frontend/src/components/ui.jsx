@@ -1,6 +1,7 @@
-import { AlertTriangle, ArrowDown, ArrowUp, CheckCircle2, ChevronsUpDown, CircleAlert, Info, LoaderCircle, X } from "lucide-react";
+import { AlertTriangle, ArrowDown, ArrowUp, CheckCircle2, ChevronsUpDown, CircleAlert, Info, LoaderCircle, Pause, Play, X } from "lucide-react";
 import * as m from "motion/react-m";
 import { useEffect, useId, useRef, useState } from "react";
+import { useTheme } from "../hooks/useTheme.jsx";
 
 export function Button({ variant = "secondary", busy, icon: Icon, children, disabled, className = "", ...props }) {
   return (
@@ -78,6 +79,14 @@ export function Empty({ icon: Icon, title, children, action, shows, slim }) {
 }
 
 /** A button for something that cannot be undone: it asks first. `onConfirm` returns false to keep the question open. */
+/** Starts or stops all movement on the site. While it is off, wide screens spell out what the button does. */
+export function MotionButton() {
+  const { motion, setMotion } = useTheme();
+  const label = motion ? "Pause motion" : "Play motion";
+  const Icon = motion ? Pause : Play;
+  return <button type="button" className={motion ? "icon-btn" : "btn btn-secondary motion-btn"} aria-label={label} title={label} onClick={() => setMotion(!motion)}><Icon size={17} />{!motion && <span>{label}</span>}</button>;
+}
+
 export function ConfirmButton({ title, text, confirm, busy, error, onConfirm, children, ...props }) {
   const [asking, setAsking] = useState(false);
   return (

@@ -2,7 +2,7 @@ import { Menu, Moon, Sun, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import Logo from "../../components/Logo.jsx";
-import { IconButton } from "../../components/ui.jsx";
+import { IconButton, MotionButton } from "../../components/ui.jsx";
 import { useSession } from "../../hooks/useSession.jsx";
 import { useTheme } from "../../hooks/useTheme.jsx";
 
@@ -26,6 +26,7 @@ export function SiteNav({ action }) {
           {SECTIONS.map(([id, label]) => <Link key={id} to={`${home}#${id}`}>{label}</Link>)}
           <Link to="/docs" aria-current={pathname === "/docs" ? "page" : undefined}>Documentation</Link>
         </nav>
+        <MotionButton />
         <IconButton icon={theme === "dark" ? Sun : Moon} label={`Use ${other} theme`} onClick={() => setTheme(other)} />
         {user ? <Link className="btn btn-primary" to="/">Open dashboard</Link> : action}
         <button type="button" className="icon-btn site-menu" aria-expanded={open} aria-label={open ? "Close menu" : "Open menu"} onClick={() => setOpen(!open)}>{open ? <X size={20} /> : <Menu size={20} />}</button>

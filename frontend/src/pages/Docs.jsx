@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import { Link } from "react-router-dom";
+import Backdrop from "../components/Backdrop.jsx";
 import { useLimits } from "../components/DropZone.jsx";
 import { num } from "../services/format.js";
 import { SiteFooter, SiteNav } from "./landing/Site.jsx";
@@ -17,6 +18,7 @@ export default function Docs() {
   useEffect(() => { document.title = "Documentation | DataX"; window.scrollTo(0, 0); }, []);
   return (
     <div className="site">
+      <Backdrop quiet />
       <SiteNav action={<Link className="btn btn-primary" to="/">Analyze your data</Link>} />
       <div className="docs">
         <nav aria-label="On this page">{TOPICS.map(([id, label]) => <a key={id} href={`#${id}`}>{label}</a>)}</nav>

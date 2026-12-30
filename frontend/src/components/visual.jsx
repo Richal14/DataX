@@ -3,7 +3,7 @@ import { useEffect, useId, useLayoutEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import { num, score } from "../services/format.js";
 
-const still = () => document.hidden || matchMedia("(prefers-reduced-motion: reduce)").matches;
+const still = () => document.hidden || document.documentElement.dataset.motion === "off";
 
 /** A number that counts up once. The true value is always in the markup and is what assistive technology reads. */
 export function Count({ value, format = num }) {

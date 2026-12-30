@@ -1,8 +1,28 @@
+<div align="center">
+
+<img src="frontend/public/favicon.svg" width="72" alt="DataX logo">
+
 # DataX
 
 **Your Data. Diagnosed. Understood. Trusted.**
 
-**Live site: <https://datax-0raa.onrender.com>** (free hosting, so the first visit can take about a minute to load)
+<p>
+  <img alt="Python" src="https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white">
+  <img alt="FastAPI" src="https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white">
+  <img alt="React" src="https://img.shields.io/badge/React-20232A?style=flat-square&logo=react&logoColor=white">
+  <img alt="pandas" src="https://img.shields.io/badge/pandas-150458?style=flat-square&logo=pandas&logoColor=white">
+  <img alt="scikit-learn" src="https://img.shields.io/badge/scikit--learn-F7931E?style=flat-square&logo=scikitlearn&logoColor=white">
+  <img alt="SQLite" src="https://img.shields.io/badge/SQLite-003B57?style=flat-square&logo=sqlite&logoColor=white">
+  <a href="LICENSE"><img alt="MIT licence" src="https://img.shields.io/badge/licence-MIT-10b981?style=flat-square"></a>
+</p>
+
+### [Open the live site](https://datax-0raa.onrender.com)
+
+Free, with no sign-up. The first visit can take about a minute to load.
+
+<a href="https://datax-0raa.onrender.com"><img src="docs/images/motion.webp" width="900" alt="The DataX start page: a moving grid of data points behind the upload box"></a>
+
+</div>
 
 DataX is a free, open-source web application, usable by anyone without an account, for checking the health of tabular data. Upload a CSV, TSV, Excel, JSON or Parquet file and it profiles every column, scores data quality, flags unusual rows, detects drift between samples, and suggests repairs. Nothing is changed until you approve a preview, and the newest repair can always be rolled back. If you have a history of pipeline runs with known outcomes, it can also learn which runs are likely to fail.
 
@@ -20,6 +40,35 @@ DataX is a free, open-source web application, usable by anyone without an accoun
 | Repair | Preview, approval, versioning, rollback and an audit log |
 | Pipeline graph | An editable map of stages, linked to datasets and to real run records |
 | Reports | PDF and CSV |
+
+## Screenshots
+
+All pictures show the synthetic sample data that comes with DataX.
+
+<table>
+<tr>
+<td width="50%" valign="top"><img src="docs/images/overview.webp" alt="Overview page with a rising quality score"><br><strong>Overview</strong><br>The score after each repair, and where the problems are.</td>
+<td width="50%" valign="top"><img src="docs/images/quality.webp" alt="Quality page with four score rings and weight sliders"><br><strong>Quality score</strong><br>Four dimensions, your own weights, and the reason for every point lost.</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><img src="docs/images/anomalies.webp" alt="Anomaly page with affected columns and a box plot"><br><strong>Anomaly detection</strong><br>Statistical bounds and a machine-learning model, side by side.</td>
+<td width="50%" valign="top"><img src="docs/images/drift.webp" alt="Drift page showing two of five features moved"><br><strong>Data drift</strong><br>How far each column has moved from a reference dataset.</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><img src="docs/images/diagnostics.webp" alt="Diagnostics page listing problems with suggested corrections"><br><strong>Diagnostics</strong><br>Each problem, why it matters and what a fix would change.</td>
+<td width="50%" valign="top"><img src="docs/images/repair.webp" alt="Repair preview with before and after scores"><br><strong>Data repair</strong><br>See every changed cell before you approve. Repairs can be rolled back.</td>
+</tr>
+</table>
+
+<details>
+<summary><strong>Light theme and phone</strong></summary>
+<br>
+<p align="center">
+  <img src="docs/images/overview-light.webp" width="62%" alt="Overview page in the light theme">
+  <img src="docs/images/phone-start.webp" width="17%" alt="Start page on a phone">
+  <img src="docs/images/phone-quality.webp" width="17%" alt="Quality page on a phone">
+</p>
+</details>
 
 ## Tools
 

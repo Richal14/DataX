@@ -5,6 +5,7 @@ export const useTheme = () => useContext(ThemeContext);
 
 export function ThemeProvider({ children }) {
   const [theme, setTheme] = useState(document.documentElement.dataset.theme);
+  const [motion, setMotion] = useState(document.documentElement.dataset.motion === "on");
   const value = useMemo(() => ({
     theme,
     setTheme(next) {
@@ -13,6 +14,12 @@ export function ThemeProvider({ children }) {
       localStorage.setItem("datax.appearance", next);
       setTheme(next);
     },
-  }), [theme]);
+    motion,
+    setMotion(next) {
+      document.documentElement.dataset.motion = next ? "on" : "off";
+      localStorage.setItem("datax.motion", next ? "on" : "off");
+      setMotion(next);
+    },
+  }), [theme, motion]);
   return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>;
 }

@@ -10,23 +10,27 @@ import { createRoot } from "react-dom/client";
 import { BrowserRouter } from "react-router-dom";
 import App from "./App.jsx";
 import { SessionProvider } from "./hooks/useSession.jsx";
-import { ThemeProvider } from "./hooks/useTheme.jsx";
+import { ThemeProvider, useTheme } from "./hooks/useTheme.jsx";
 import { ToastProvider } from "./hooks/useToast.jsx";
 
 const features = () => import("./components/motion.js").then((loaded) => loaded.default);
+
+function Motion({ children }) {
+  return <MotionConfig reducedMotion={useTheme().motion ? "never" : "always"}>{children}</MotionConfig>;
+}
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>
     <BrowserRouter>
       <ThemeProvider>
         <LazyMotion features={features} strict>
-          <MotionConfig reducedMotion="user">
+          <Motion>
             <SessionProvider>
               <ToastProvider>
                 <App />
               </ToastProvider>
             </SessionProvider>
-          </MotionConfig>
+          </Motion>
         </LazyMotion>
       </ThemeProvider>
     </BrowserRouter>

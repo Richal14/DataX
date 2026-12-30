@@ -5,6 +5,7 @@ import { AnimatePresence } from "motion/react";
 import * as m from "motion/react-m";
 import { useEffect, useId, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
+import Backdrop from "../components/Backdrop.jsx";
 import { TitleSlot } from "../components/data.jsx";
 import Logo from "../components/Logo.jsx";
 import AppHeader from "./AppHeader.jsx";
@@ -66,6 +67,7 @@ export default function AppLayout({ children }) {
 
   return (
     <TitleSlot.Provider value={slot}>
+      <Backdrop quiet />
       <a className="skip" href="#content">Skip to content</a>
       <div className={`shell ${collapsed ? "collapsed" : ""}`}>
         <aside className="sidebar"><Navigation collapsed={collapsed} /></aside>
