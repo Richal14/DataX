@@ -1,0 +1,346 @@
+{
+  "data": "synthetic",
+  "environment": {
+    "python": "3.14.3",
+    "system": "Windows 11",
+    "logical_cpus": 4,
+    "pandas": "3.1.2",
+    "numpy": "2.6.0",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.10.0"
+  },
+  "profiling": [
+    {
+      "defect": "rows",
+      "injected": 618,
+      "found": 618
+    },
+    {
+      "defect": "missing_total",
+      "injected": 97,
+      "found": 97
+    },
+    {
+      "defect": "duplicate_rows",
+      "injected": 18,
+      "found": 18
+    },
+    {
+      "defect": "non_numeric_ages",
+      "injected": 12,
+      "found": 12
+    },
+    {
+      "defect": "country_variants",
+      "injected": 57,
+      "found": 57
+    }
+  ],
+  "anomalies": {
+    "rows": 1500,
+    "injected": 60,
+    "iqr_k_1.5": {
+      "flagged": 68,
+      "true_positives": 44,
+      "precision": 0.647,
+      "recall": 0.733,
+      "f1": 0.688
+    },
+    "isolation_forest_0.05": {
+      "flagged": 75,
+      "true_positives": 42,
+      "precision": 0.56,
+      "recall": 0.7,
+      "f1": 0.622,
+      "roc_auc": 0.98,
+      "pr_auc": 0.613
+    },
+    "forest_f1_over_5_seeds": {
+      "min": 0.607,
+      "max": 0.637
+    },
+    "forest_by_contamination": {
+      "0.02": {
+        "flagged": 30,
+        "true_positives": 21,
+        "precision": 0.7,
+        "recall": 0.35,
+        "f1": 0.467
+      },
+      "0.04": {
+        "flagged": 60,
+        "true_positives": 35,
+        "precision": 0.583,
+        "recall": 0.583,
+        "f1": 0.583
+      },
+      "0.1": {
+        "flagged": 150,
+        "true_positives": 57,
+        "precision": 0.38,
+        "recall": 0.95,
+        "f1": 0.543
+      }
+    },
+    "flagged_by_both": {
+      "flagged": 62,
+      "true_positives": 40,
+      "precision": 0.645,
+      "recall": 0.667,
+      "f1": 0.656
+    },
+    "flagged_by_either": {
+      "flagged": 81,
+      "true_positives": 46,
+      "precision": 0.568,
+      "recall": 0.767,
+      "f1": 0.652
+    },
+    "overlap": {
+      "both": 62,
+      "iqr_only": 6,
+      "forest_only": 13,
+      "neither": 1419,
+      "either": 81
+    }
+  },
+  "drift": {
+    "injected": [
+      "amount",
+      "channel"
+    ],
+    "features": [
+      {
+        "column": "amount",
+        "severity": "high",
+        "psi": 0.6909,
+        "p_adjusted": 5.673325632942204e-44
+      },
+      {
+        "column": "channel",
+        "severity": "high",
+        "psi": 0.3532,
+        "p_adjusted": 3.776848962605938e-33
+      },
+      {
+        "column": "delivery_days",
+        "severity": "none",
+        "psi": 0.0135,
+        "p_adjusted": 0.2862614257938047
+      },
+      {
+        "column": "items",
+        "severity": "none",
+        "psi": 0.0082,
+        "p_adjusted": 0.9064515031361591
+      },
+      {
+        "column": "region",
+        "severity": "none",
+        "psi": 0.0023,
+        "p_adjusted": 0.9064515031361591
+      }
+    ],
+    "no_change_check": {
+      "feature_comparisons": 200,
+      "reported": 3,
+      "moderate_or_high": 1
+    }
+  },
+  "risk": {
+    "config": {
+      "n_estimators": 300,
+      "max_depth": null,
+      "min_samples_leaf": 2,
+      "balance_classes": true,
+      "threshold": 0.5,
+      "test_fraction": 0.25,
+      "random_state": 42
+    },
+    "train_runs": 1500,
+    "test_runs": 500,
+    "class_balance": {
+      "train": {
+        "failed": 204,
+        "succeeded": 1296
+      },
+      "test": {
+        "failed": 73,
+        "succeeded": 427
+      }
+    },
+    "threshold": 0.5,
+    "precision": 0.382353,
+    "recall": 0.534247,
+    "f1": 0.445714,
+    "accuracy": 0.806,
+    "roc_auc": 0.777036,
+    "pr_auc": 0.375834,
+    "confusion": {
+      "tp": 39,
+      "fp": 63,
+      "fn": 34,
+      "tn": 364
+    },
+    "baseline": {
+      "description": "Always predicting failure: precision equals the failure rate and recall is 1. Ranking runs at random gives ROC-AUC 0.5 and PR-AUC equal to the failure rate.",
+      "precision": 0.146,
+      "recall": 1.0,
+      "f1": 0.254799,
+      "roc_auc": 0.5,
+      "pr_auc": 0.146,
+      "majority_accuracy": 0.854
+    },
+    "ceiling_roc_auc": 0.796,
+    "other_seeds": [
+      {
+        "precision": 0.378,
+        "recall": 0.507,
+        "f1": 0.433,
+        "roc_auc": 0.776
+      },
+      {
+        "precision": 0.392,
+        "recall": 0.521,
+        "f1": 0.447,
+        "roc_auc": 0.778
+      },
+      {
+        "precision": 0.388,
+        "recall": 0.521,
+        "f1": 0.444,
+        "roc_auc": 0.774
+      }
+    ]
+  },
+  "repairs": {
+    "steps": [
+      {
+        "action": "standardize_categories",
+        "column": "country",
+        "cells_changed": 59,
+        "rows_removed": 0,
+        "other_cells_changed": 0,
+        "quality_before": 98.09,
+        "quality_after": 98.47
+      },
+      {
+        "action": "impute_median",
+        "column": "annual_income",
+        "cells_changed": 50,
+        "rows_removed": 0,
+        "other_cells_changed": 0,
+        "quality_before": 98.47,
+        "quality_after": 98.82
+      },
+      {
+        "action": "convert_type",
+        "column": "signup_date",
+        "cells_changed": 31,
+        "rows_removed": 0,
+        "other_cells_changed": 0,
+        "quality_before": 98.82,
+        "quality_after": 99.02
+      },
+      {
+        "action": "remove_duplicates",
+        "column": null,
+        "cells_changed": 0,
+        "rows_removed": 18,
+        "other_cells_changed": 0,
+        "quality_before": 99.02,
+        "quality_after": 99.61
+      },
+      {
+        "action": "convert_type",
+        "column": "age",
+        "cells_changed": 600,
+        "rows_removed": 0,
+        "other_cells_changed": 0,
+        "quality_before": 99.61,
+        "quality_after": 99.58
+      },
+      {
+        "action": "impute_median",
+        "column": "monthly_spend",
+        "cells_changed": 25,
+        "rows_removed": 0,
+        "other_cells_changed": 0,
+        "quality_before": 99.58,
+        "quality_after": 99.77
+      },
+      {
+        "action": "impute_mode",
+        "column": "is_subscribed",
+        "cells_changed": 20,
+        "rows_removed": 0,
+        "other_cells_changed": 0,
+        "quality_before": 99.77,
+        "quality_after": 99.91
+      },
+      {
+        "action": "impute_median",
+        "column": "age",
+        "cells_changed": 12,
+        "rows_removed": 0,
+        "other_cells_changed": 0,
+        "quality_before": 99.91,
+        "quality_after": 100.0
+      }
+    ],
+    "original_unchanged": true,
+    "quality_before": 98.09,
+    "quality_after": 100.0,
+    "missing_after": 0,
+    "duplicates_after": 0,
+    "rows_after": 600,
+    "imputation": {
+      "column": "monthly_spend",
+      "column_std": 117.55,
+      "median_fill_mae": 89.71,
+      "mean_fill_mae": 89.97
+    }
+  },
+  "timing_seconds": {
+    "analysis": [
+      {
+        "rows": 1000,
+        "columns": 10,
+        "file_mb": 0.06,
+        "read": 0.09,
+        "profile": 0.19,
+        "quality": 0.36,
+        "iqr": 0.16,
+        "isolation_forest": 0.78,
+        "diagnostics": 0.63,
+        "drift": 0.23
+      },
+      {
+        "rows": 10000,
+        "columns": 10,
+        "file_mb": 0.62,
+        "read": 0.52,
+        "profile": 0.23,
+        "quality": 0.39,
+        "iqr": 0.19,
+        "isolation_forest": 1.45,
+        "diagnostics": 0.56,
+        "drift": 0.4
+      },
+      {
+        "rows": 100000,
+        "columns": 10,
+        "file_mb": 6.29,
+        "read": 3.96,
+        "profile": 0.47,
+        "quality": 0.58,
+        "iqr": 0.32,
+        "isolation_forest": 6.79,
+        "diagnostics": 0.92,
+        "drift": 0.61
+      }
+    ],
+    "risk_training_2000_runs": 5.76,
+    "risk_scoring_2000_runs": 0.25
+  }
+}

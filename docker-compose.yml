@@ -1,0 +1,50 @@
+name: datax
+
+services:
+  db:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_USER: datax
+      POSTGRES_DB: datax
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+    volumes:
+      # PostgreSQL 18 images keep their data in a version folder below this path.
+      - db:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U datax -d datax"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+
+  api:
+    build: ./backend
+    environment:
+      DATAX_ENVIRONMENT: production
+      DATAX_SECRET_KEY: ${DATAX_SECRET_KEY:?Set DATAX_SECRET_KEY in .env}
+      DATAX_DATABASE_URL: postgresql+psycopg://datax:${POSTGRES_PASSWORD}@db:5432/datax
+      DATAX_CORS_ORIGINS: ""
+      DATAX_GUEST_DAYS: ${DATAX_GUEST_DAYS:-7}
+      DATAX_GUEST_MAX_PER_WINDOW: ${DATAX_GUEST_MAX_PER_WINDOW:-60}
+      DATAX_MAX_UPLOAD_MB: ${DATAX_MAX_UPLOAD_MB:-50}
+      DATAX_MAX_STORAGE_MB: ${DATAX_MAX_STORAGE_MB:-0}
+      DATAX_MAX_ROWS: ${DATAX_MAX_ROWS:-1000000}
+    volumes:
+      - storage:/data
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+
+  web:
+    build: ./frontend
+    ports:
+      - "${DATAX_WEB_PORT:-8080}:80"
+    depends_on:
+      api:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  db:
+  storage:

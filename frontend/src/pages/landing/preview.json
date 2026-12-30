@@ -1,0 +1,310 @@
+{
+ "name": "synthetic_customers",
+ "rows": 618,
+ "columns": 8,
+ "score": 98.09,
+ "dimensions": {
+  "completeness": 0.98038,
+  "uniqueness": 0.970874,
+  "validity": 0.997524,
+  "consistency": 0.970874
+ },
+ "missing": 97,
+ "missing_pct": 1.96197,
+ "duplicates": 18,
+ "anomalies": 44,
+ "distribution": [
+  {
+   "from": 0.3657,
+   "to": 0.3839,
+   "normal": 114,
+   "anomaly": 0
+  },
+  {
+   "from": 0.3839,
+   "to": 0.402,
+   "normal": 153,
+   "anomaly": 0
+  },
+  {
+   "from": 0.402,
+   "to": 0.4201,
+   "normal": 100,
+   "anomaly": 0
+  },
+  {
+   "from": 0.4201,
+   "to": 0.4382,
+   "normal": 57,
+   "anomaly": 0
+  },
+  {
+   "from": 0.4382,
+   "to": 0.4564,
+   "normal": 51,
+   "anomaly": 0
+  },
+  {
+   "from": 0.4564,
+   "to": 0.4745,
+   "normal": 38,
+   "anomaly": 0
+  },
+  {
+   "from": 0.4745,
+   "to": 0.4926,
+   "normal": 25,
+   "anomaly": 0
+  },
+  {
+   "from": 0.4926,
+   "to": 0.5108,
+   "normal": 13,
+   "anomaly": 0
+  },
+  {
+   "from": 0.5108,
+   "to": 0.5289,
+   "normal": 13,
+   "anomaly": 0
+  },
+  {
+   "from": 0.5289,
+   "to": 0.547,
+   "normal": 14,
+   "anomaly": 0
+  },
+  {
+   "from": 0.547,
+   "to": 0.5651,
+   "normal": 8,
+   "anomaly": 0
+  },
+  {
+   "from": 0.5651,
+   "to": 0.5833,
+   "normal": 1,
+   "anomaly": 4
+  },
+  {
+   "from": 0.5833,
+   "to": 0.6014,
+   "normal": 0,
+   "anomaly": 7
+  },
+  {
+   "from": 0.6014,
+   "to": 0.6195,
+   "normal": 0,
+   "anomaly": 5
+  },
+  {
+   "from": 0.6195,
+   "to": 0.6377,
+   "normal": 0,
+   "anomaly": 3
+  },
+  {
+   "from": 0.6377,
+   "to": 0.6558,
+   "normal": 0,
+   "anomaly": 1
+  },
+  {
+   "from": 0.6558,
+   "to": 0.6739,
+   "normal": 0,
+   "anomaly": 3
+  },
+  {
+   "from": 0.6739,
+   "to": 0.692,
+   "normal": 0,
+   "anomaly": 1
+  },
+  {
+   "from": 0.692,
+   "to": 0.7102,
+   "normal": 0,
+   "anomaly": 0
+  },
+  {
+   "from": 0.7102,
+   "to": 0.7283,
+   "normal": 0,
+   "anomaly": 1
+  },
+  {
+   "from": 0.7283,
+   "to": 0.7464,
+   "normal": 0,
+   "anomaly": 0
+  },
+  {
+   "from": 0.7464,
+   "to": 0.7646,
+   "normal": 0,
+   "anomaly": 2
+  },
+  {
+   "from": 0.7646,
+   "to": 0.7827,
+   "normal": 0,
+   "anomaly": 1
+  },
+  {
+   "from": 0.7827,
+   "to": 0.8008,
+   "normal": 0,
+   "anomaly": 3
+  }
+ ],
+ "column_scores": [
+  {
+   "column": "customer_id",
+   "missing": 0,
+   "invalid": 0,
+   "invalid_reasons": {},
+   "inconsistent": 0,
+   "inconsistent_reason": "",
+   "completeness": 1.0,
+   "validity": 1.0,
+   "consistency": 1.0,
+   "score": 100.0
+  },
+  {
+   "column": "full_name",
+   "missing": 0,
+   "invalid": 0,
+   "invalid_reasons": {},
+   "inconsistent": 0,
+   "inconsistent_reason": "",
+   "completeness": 1.0,
+   "validity": 1.0,
+   "consistency": 1.0,
+   "score": 100.0
+  },
+  {
+   "column": "age",
+   "missing": 0,
+   "invalid": 12,
+   "invalid_reasons": {
+    "not a plain numeric value": 12
+   },
+   "inconsistent": 0,
+   "inconsistent_reason": "",
+   "completeness": 1.0,
+   "validity": 0.980583,
+   "consistency": 1.0,
+   "score": 99.3932
+  },
+  {
+   "column": "country",
+   "missing": 0,
+   "invalid": 0,
+   "invalid_reasons": {},
+   "inconsistent": 59,
+   "inconsistent_reason": "5 spellings differ only by case or whitespace",
+   "completeness": 1.0,
+   "validity": 1.0,
+   "consistency": 0.904531,
+   "score": 97.6133
+  },
+  {
+   "column": "signup_date",
+   "missing": 0,
+   "invalid": 0,
+   "invalid_reasons": {},
+   "inconsistent": 31,
+   "inconsistent_reason": "2 date formats in use",
+   "completeness": 1.0,
+   "validity": 1.0,
+   "consistency": 0.949838,
+   "score": 98.746
+  },
+  {
+   "column": "annual_income",
+   "missing": 50,
+   "invalid": 0,
+   "invalid_reasons": {},
+   "inconsistent": 0,
+   "inconsistent_reason": "",
+   "completeness": 0.919094,
+   "validity": 1.0,
+   "consistency": 1.0,
+   "score": 96.4604
+  },
+  {
+   "column": "monthly_spend",
+   "missing": 26,
+   "invalid": 0,
+   "invalid_reasons": {},
+   "inconsistent": 0,
+   "inconsistent_reason": "",
+   "completeness": 0.957929,
+   "validity": 1.0,
+   "consistency": 1.0,
+   "score": 98.1594
+  },
+  {
+   "column": "is_subscribed",
+   "missing": 21,
+   "invalid": 0,
+   "invalid_reasons": {},
+   "inconsistent": 0,
+   "inconsistent_reason": "",
+   "completeness": 0.966019,
+   "validity": 1.0,
+   "consistency": 1.0,
+   "score": 98.5133
+  }
+ ],
+ "issues": [
+  {
+   "title": "Inconsistent spellings in country",
+   "severity": "medium",
+   "affected": 59
+  },
+  {
+   "title": "Missing values in annual_income",
+   "severity": "medium",
+   "affected": 50
+  },
+  {
+   "title": "Mixed notation in signup_date",
+   "severity": "medium",
+   "affected": 31
+  },
+  {
+   "title": "Duplicate rows",
+   "severity": "medium",
+   "affected": 18
+  }
+ ],
+ "trend": [
+  {
+   "label": "Original",
+   "score": 98.09
+  },
+  {
+   "label": "Standardise spellings in country",
+   "score": 98.47
+  },
+  {
+   "label": "Fill missing annual_income with the median",
+   "score": 98.82
+  },
+  {
+   "label": "Convert signup_date to datetime",
+   "score": 99.02
+  },
+  {
+   "label": "Remove duplicate rows",
+   "score": 99.61
+  },
+  {
+   "label": "Convert age to numeric",
+   "score": 99.58
+  }
+ ]
+}

@@ -1,0 +1,98 @@
+{
+  "note": "All files in this folder are synthetic.",
+  "customers": {
+    "rows_before_duplicates": 600,
+    "non_numeric_ages": 12,
+    "country_variants": 57,
+    "alternative_date_format": 30,
+    "extreme_incomes": 6,
+    "missing": {
+      "annual_income": 48,
+      "monthly_spend": 25,
+      "is_subscribed": 20
+    },
+    "duplicate_rows": 18,
+    "rows": 618,
+    "missing_total": 97
+  },
+  "orders": {
+    "shifted": [
+      "amount",
+      "channel"
+    ],
+    "stable": [
+      "items",
+      "delivery_days",
+      "region"
+    ]
+  },
+  "sensors": {
+    "anomalous_rows": [
+      34,
+      43,
+      69,
+      86,
+      116,
+      126,
+      162,
+      163,
+      180,
+      191,
+      208,
+      209,
+      219,
+      240,
+      271,
+      295,
+      296,
+      353,
+      358,
+      437,
+      482,
+      496,
+      505,
+      540,
+      569,
+      583,
+      602,
+      642,
+      659,
+      684,
+      728,
+      773,
+      800,
+      806,
+      818,
+      835,
+      860,
+      861,
+      911,
+      919,
+      923,
+      982,
+      985,
+      996,
+      1006,
+      1007,
+      1033,
+      1039,
+      1076,
+      1104,
+      1115,
+      1225,
+      1230,
+      1262,
+      1338,
+      1363,
+      1371,
+      1405,
+      1431,
+      1500
+    ],
+    "count": 60
+  },
+  "pipeline_runs": {
+    "rows": 2000,
+    "failed": 277
+  }
+}
