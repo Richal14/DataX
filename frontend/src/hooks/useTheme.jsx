@@ -17,7 +17,7 @@ export function ThemeProvider({ children }) {
     motion,
     setMotion(next) {
       document.documentElement.dataset.motion = next ? "on" : "off";
-      localStorage.setItem("datax.motion", next ? "on" : "off");
+      if (next) localStorage.removeItem("datax.still"); else localStorage.setItem("datax.still", "1");
       setMotion(next);
     },
   }), [theme, motion]);

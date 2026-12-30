@@ -107,8 +107,6 @@
   .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 36px; }
   .preview .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .site-nav nav { display: none; }
-  .motion-btn { padding-inline: 11px; }
-  .motion-btn span { display: none; }
   .site-menu { display: inline-grid; }
   .site-nav.open nav { position: absolute; inset: 100% 0 auto; display: grid; margin: 0; padding: 12px 20px 20px; background: var(--surface); border-bottom: 1px solid var(--line); box-shadow: var(--shadow); }
   .site-nav.open nav a { padding: 12px; font-size: 16px; }
@@ -117,7 +115,7 @@
 }
 @media (max-width: 620px) {
   .site-nav > div, .site-foot > div, .band, .hero-inner { padding-inline: 18px; }
-  .site-nav > div > .btn:not(.motion-btn) { display: none; }
+  .site-nav > div > .btn { display: none; }
   .hero-copy .btn { flex: 1 1 100%; }
   .hero .drop { padding-inline: 18px; }
   .band { padding-top: 64px; }

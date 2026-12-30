@@ -58,7 +58,6 @@ td.right { white-space: nowrap; }
 .logo-mark { flex: none; display: block; overflow: visible; }
 .logo > * { pointer-events: none; }
 .logo:hover .logo-mark { filter: drop-shadow(0 0 7px rgb(16 185 129 / 60%)); }
-.motion-btn { white-space: nowrap; }
 .logo-name > * { display: inline-block; }
 .logo-mark.play { animation: logo-turn 1s var(--ease); }
 .play .logo-line { stroke-dasharray: 1; animation: logo-draw 0.9s var(--ease) backwards; }

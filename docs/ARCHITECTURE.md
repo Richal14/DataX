@@ -73,7 +73,7 @@ Password-protected workbooks, `.xlsm` and `.xlsb` are refused with advice on wha
 - `/` is the start page until a session exists, then the Overview. `/home` and `/docs` are always reachable. If the server cannot be reached, a visitor with a session stays on their address and can retry, instead of seeing the start page.
 - The start page's example is recorded DataX output for the synthetic customers sample (`src/pages/landing/preview.json`) and is labelled as sample data. If the analysis changes, record it again.
 - The small trends on the Overview come from stored results of earlier versions. With fewer than two results, none is drawn.
-- Motion follows the device's reduced-motion setting until the visitor chooses with the play and pause button or in Settings. `data-motion` on the page root holds the result, and both the styles and the background (`src/components/Backdrop.jsx`) obey it.
+- Motion plays for every visitor, including on devices set to reduce it, and can be turned off in Settings. `data-motion` on the page root holds the result, and both the styles and the background (`src/components/Backdrop.jsx`) obey it.
 
 ## Security
 
