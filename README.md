@@ -2,6 +2,8 @@
 
 **Your Data. Diagnosed. Understood. Trusted.**
 
+**Live site: <https://datax-0raa.onrender.com>** (free hosting, so the first visit can take about a minute to load)
+
 DataX is a free, open-source web application, usable by anyone without an account, for checking the health of tabular data. Upload a CSV, TSV, Excel, JSON or Parquet file and it profiles every column, scores data quality, flags unusual rows, detects drift between samples, and suggests repairs. Nothing is changed until you approve a preview, and the newest repair can always be rolled back. If you have a history of pipeline runs with known outcomes, it can also learn which runs are likely to fail.
 
 ## What it does
